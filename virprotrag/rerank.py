@@ -27,8 +27,8 @@ def rerank(
     abstracts: dict[str, dict],
     evidence_map: dict[str, dict],
     openalex_metrics: Optional[dict[str, dict]] = None,
-    alpha: float = 0.7,
-    beta: float = 0.2,
+    alpha: float = 0.5,
+    beta: float = 0.4,
     gamma: float = 0.1,
 ) -> list[dict]:
     """Re-rank fused retrieval results by combining semantic, quality, and evidence scores.
@@ -77,8 +77,8 @@ def rerank(
 
         qual_scores = (
             0.6 * _normalize_log1p(citations)
-            + 0.2 * _normalize_linear(venue_h)
-            + 0.2 * _normalize_linear(author_h)
+            + 0.3 * _normalize_linear(venue_h)
+            + 0.1 * _normalize_linear(author_h)
         )
     else:
         # No quality data — assign neutral scores
