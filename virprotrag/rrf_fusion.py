@@ -15,9 +15,9 @@ def rrf_fusion_rank_aware(
     medcpt_results: list[dict],
     k: float = 60.0,
     w_bm25_max: float = 1.0,
-    w_bm25_min: float = 1.0,
+    w_bm25_min: float = 0.9,
     w_medcpt_min: float = 1.0,
-    w_medcpt_max: float = 5.0,
+    w_medcpt_max: float = 6.0,
     topk_bm25: int = 1000,
     topk_medcpt: int = 1000,
 ) -> dict[str, float]:
